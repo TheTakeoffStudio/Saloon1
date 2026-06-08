@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Saundarya Luxe — Premium Salon &amp; Spa Mumbai</title>
+<meta name="description" content="Premium salon & spa booking, POS, inventory and CRM platform." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- ============ APP ROOT ============ -->
+<div id="app"></div>
+
+<!-- ============ CUSTOMER SITE ============ -->
+<template id="tpl-site">
+  <header class="site-nav glass">
+    <div class="brand">
+      <span class="brand-mark">S</span>
+      <div>
+        <div class="brand-name">Saundarya Luxe</div>
+        <div class="brand-sub">Salon · Spa · Atelier</div>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#stylists">Artists</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#contact">Visit</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" data-action="open-admin">Admin</button>
+      <button class="btn btn-gold" data-action="start-booking">Book Now</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="eyebrow">Established 2014 · Bandra West, Mumbai</div>
+
+      <h1>Where craft meets <em>calm</em>.</h1>
+      <p class="lede">An award-winning sanctuary for hair, skin and the senses. Book a moment of quiet luxury with our master artists.</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold btn-lg" data-action="start-booking">Reserve Your Visit</button>
+        <button class="btn btn-outline btn-lg" data-scroll="#services">Explore Services</button>
+      </div>
+      <div class="hero-stats">
+        <div><strong>12K+</strong><span>Guests served</span></div>
+        <div><strong>4.9★</strong><span>Google reviews</span></div>
+        <div><strong>18</strong><span>Master artists</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="section-head">
+      <div class="eyebrow">The Menu</div>
+      <h2>Signature Services</h2>
+      <p>Curated rituals performed by certified professionals using world-class products.</p>
+    </div>
+    <div id="serviceGrid" class="grid services-grid"></div>
+  </section>
+
+  <section id="stylists" class="section section-alt">
+    <div class="section-head">
+      <div class="eyebrow">The Atelier</div>
+      <h2>Meet the Artists</h2>
+      <p>Hand-picked talent with decades of combined editorial and bridal experience.</p>
+    </div>
+    <div id="stylistGrid" class="grid stylists-grid"></div>
+  </section>
+
+  <section id="gallery" class="section">
+    <div class="section-head">
+      <div class="eyebrow">Lookbook</div>
+      <h2>Recent Work</h2>
+    </div>
+    <div class="gallery">
+      <div class="gimg g1"></div>
+      <div class="gimg g2"></div>
+      <div class="gimg g3"></div>
+      <div class="gimg g4"></div>
+      <div class="gimg g5"></div>
+      <div class="gimg g6"></div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="section section-alt">
+    <div class="section-head">
+      <div class="eyebrow">Guest Stories</div>
+      <h2>Loved by thousands</h2>
+    </div>
+    <div class="testimonials grid">
+      <figure class="glass-card">
+        <blockquote>"My bridal trial was perfection — Meera understood my Indian skin tone and the airbrush lasted through the entire sangeet."</blockquote>
+        <figcaption>— Ananya K. · Bride, Bandra</figcaption>
+      </figure>
+      <figure class="glass-card">
+        <blockquote>"Arjun is a genius with global colour. Booking on WhatsApp was effortless and the space smells of jasmine and roses."</blockquote>
+        <figcaption>— Priya S. · Founder, Mumbai</figcaption>
+      </figure>
+      <figure class="glass-card">
+        <blockquote>"The ayurvedic head massage and kumkumadi facial transported me. Truly the best salon experience in the city."</blockquote>
+        <figcaption>— Riya M. · Editor</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="contact-wrap glass-card">
+      <div>
+        <div class="eyebrow">Visit</div>
+        <h2>14 Linking Road</h2>
+        <p>Bandra West, Mumbai 400050<br/>Tue–Sun · 10:00 – 21:00</p>
+        <p><strong>+91 98200 12345</strong><br/>hello@saundaryaluxe.in</p>
+        <button class="btn btn-gold" data-action="start-booking">Book a Visit</button>
+      </div>
+      <div class="map"></div>
+    </div>
+  </section>
+
+
+  <footer class="site-foot">
+    <div>© <span id="year"></span> Saundarya Luxe · All rights reserved</div>
+    <div><a href="#" data-action="open-admin">Staff Portal</a></div>
+  </footer>
+
+  <button class="sticky-book btn btn-gold" data-action="start-booking">Book Now</button>
+</template>
+
+<!-- ============ BOOKING MODAL ============ -->
+<template id="tpl-booking">
+  <div class="modal-overlay">
+    <div class="modal booking-modal glass">
+      <button class="modal-close" data-action="close-modal">✕</button>
+      <div class="booking-steps">
+        <div class="step" data-step="1">Service</div>
+        <div class="step" data-step="2">Artist</div>
+        <div class="step" data-step="3">Time</div>
+        <div class="step" data-step="4">Details</div>
+        <div class="step" data-step="5">Confirm</div>
+      </div>
+      <div id="bookingBody" class="booking-body"></div>
+    </div>
+  </div>
+</template>
+
+<!-- ============ ADMIN LOGIN ============ -->
+<template id="tpl-login">
+  <div class="login-wrap">
+    <div class="login-card glass">
+      <div class="brand center">
+        <span class="brand-mark">S</span>
+        <div>
+          <div class="brand-name">Saundarya Luxe</div>
+          <div class="brand-sub">Staff Portal</div>
+        </div>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="muted">Sign in to manage your salon.</p>
+      <form id="loginForm" class="form">
+        <label>Username<input name="username" value="admin" autocomplete="username" required/></label>
+        <label>Password<input name="password" type="password" value="admin" autocomplete="current-password" required/></label>
+        <button class="btn btn-gold btn-block" type="submit">Sign in</button>
+        <p class="hint">Demo credentials: <strong>admin / admin</strong></p>
+        <button type="button" class="btn btn-ghost btn-block" data-action="go-site">← Back to site</button>
+      </form>
+    </div>
+  </div>
+</template>
+
+<!-- ============ ADMIN SHELL ============ -->
+<template id="tpl-admin">
+  <div class="admin-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div>
+          <div class="brand-name">Saundarya</div>
+          <div class="brand-sub">Admin</div>
+        </div>
+      </div>
+      <nav class="side-nav" id="sideNav">
+        <button data-view="dashboard" class="active">⌂ Dashboard</button>
+        <button data-view="appointments">◷ Appointments</button>
+        <button data-view="pos">⎘ POS Billing</button>
+        <button data-view="inventory">⌷ Inventory</button>
+        <button data-view="services">✦ Services</button>
+        <button data-view="stylists">☺ Stylists</button>
+        <button data-view="customers">♥ Customers</button>
+        <button data-view="reports">▤ Reports</button>
+        <button data-view="settings">⚙ Settings</button>
+      </nav>
+      <button class="btn btn-ghost btn-block" data-action="logout">Sign out</button>
+    </aside>
+    <main class="admin-main">
+      <header class="admin-top glass">
+        <div>
+          <div class="eyebrow" id="topEyebrow">Overview</div>
+          <h2 id="topTitle">Dashboard</h2>
+        </div>
+        <div class="top-actions">
+          <input id="globalSearch" placeholder="Search..." />
+          <button class="btn btn-gold" data-action="new-bill">+ New Bill</button>
+        </div>
+      </header>
+      <div id="adminView" class="admin-view"></div>
+    </main>
+  </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
